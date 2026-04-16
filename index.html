@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SalonHub | Advanced Marketplace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Semantic Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand" onclick="switchView('marketplace')" style="cursor: pointer;">
+            <i class="fa-solid fa-scissors" style="margin-right: 0.5rem;"></i>SalonHub
+        </div>
+        <div class="nav-links">
+            <button onclick="switchView('user')" class="btn-text">My Bookings</button>
+            <button onclick="switchView('owner')" class="btn-outline">Provider Dashboard</button>
+        </div>
+    </nav>
+
+    <!-- MARKETPLACE VIEW -->
+    <div id="view-marketplace" class="view active">
+        <header class="hero">
+            <h1>Find the Best Salons in the City</h1>
+            <p>Book multiple services seamlessly with our real-time staff scheduling systems.</p>
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="search-input" placeholder="Search by salon name or area...">
+            </div>
+        </header>
+
+        <main class="container">
+            <h2 class="section-title">Explore Salons</h2>
+            <div id="salon-container" class="salon-grid">
+                <!-- JavaScript automatically injects Salon Cards here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- USER DASHBOARD VIEW -->
+    <div id="view-user" class="view" style="display: none;">
+        <main class="container">
+            <h2 class="section-title">My Upcoming Bookings</h2>
+            <div id="user-bookings-container" class="dashboard-grid">
+                <!-- JS injects personal bookings here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- OWNER DASHBOARD VIEW -->
+    <div id="view-owner" class="view" style="display: none;">
+        <main class="container">
+            <h2 class="section-title">Management Dashboard <span style="font-size: 1rem; color: var(--secondary);">(Elite Grooming)</span></h2>
+            
+            <div class="stats-row">
+                <div class="stat-card">
+                    <h4>Total Revenue</h4>
+                    <p id="owner-revenue">₹0</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Total Appointments</h4>
+                    <p id="owner-appointments">0</p>
+                </div>
+            </div>
+            
+            <h3 class="subsection-title" style="margin-bottom: 1rem;">Staff Matrix</h3>
+            <div id="owner-staff-container" class="salon-grid">
+                 <!-- JS injects staff schedules -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Dynamic Booking Modal -->
+    <div class="modal-overlay" id="booking-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h3 id="modal-salon-name" style="margin-bottom: 0;">Salon Name</h3>
+                    <div id="modal-salon-rating" style="font-size: 0.8rem; margin-top: 0.2rem;"></div>
+                </div>
+                <button class="close-btn" id="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="booking-form">
+                
+                <div class="form-group">
+                    <label>1. Select Provider</label>
+                    <div id="staff-select-container" class="checkbox-grid">
+                        <!-- Radio buttons for Staff -->
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>2. Select Services</label>
+                    <div id="service-checkbox-container" class="checkbox-grid">
+                        <!-- Checkboxes for Services -->
+                    </div>
+                </div>
+
+                <div class="booking-summary-bar">
+                    <span><strong>Duration:</strong> <span id="summary-duration">0</span> mins</span>
+                    <span><strong>Total:</strong> ₹<span id="summary-price">0</span></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="date-input">3. Pick a Date</label>
+                    <input type="date" id="date-input" required>
+                </div>
+
+                <div class="form-group">
+                    <label>4. Available Time Slots</label>
+                    <div class="time-slots" id="time-slots-container">
+                        <!-- JS conditionally renders 30min blocks, tracking concurrency -->
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 1.5rem;">
+                    <button type="submit" class="btn-book" id="confirm-booking-btn">Confirm Checkout</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container">
+        <div class="toast" id="success-toast">
+            <i class="fa-solid fa-circle-check"></i>
+            <div>
+                <strong style="display: block;">Action Successful!</strong>
+                <span id="toast-message" style="font-size: 0.85rem;"></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
